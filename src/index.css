@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+body { margin: 0; background: #000; font-family: Inter, system-ui, sans-serif; }
+
+.hslider { appearance: none; cursor: pointer; background: transparent; height: 18px; }
+.hslider::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--c) var(--v), #45464c var(--v)); border-radius: 3px; height: 6px; }
+.hslider::-webkit-slider-thumb { appearance: none; background: #c9c9ce; border-radius: 50%; width: 15px; height: 15px; margin-top: -4.5px; box-shadow: 0 1px 3px #000a; }
+.hslider::-moz-range-track { background: #45464c; border-radius: 3px; height: 6px; }
+.hslider::-moz-range-thumb { background: #c9c9ce; border: 0; border-radius: 50%; width: 14px; height: 14px; }
+.hslider.faint::-webkit-slider-runnable-track { background: transparent; }
+.hslider.faint::-webkit-slider-thumb { border-radius: 2px; width: 6px; height: 16px; margin-top: -5px; }
+.hslider.faint::-moz-range-track { background: transparent; }
+
+.btn { background: #1d1e22; border: 1px solid #ffffff1a; border-radius: 6px; height: 100%; min-height: 28px; padding: 0 10px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
