@@ -3,7 +3,7 @@
 import * as P from "react";
 import * as c from "react/jsx-runtime";
 import * as Gm from "react-dom";
-import { openBpm, openLatency } from "./overlayStore";
+import { openBpm, openLatency, openSheet } from "./overlayStore";
 const Ru = P,
   I0 = (u) => {
     let s;
@@ -946,7 +946,7 @@ function It({ options: u, value: s, onChange: f, className: o = "", label: p }) 
     ],
   });
 }
-function Lt({ label: u, items: s, className: f = "", children: o = void 0 }) {
+function Lt({ label: u, items: s, className: f = "", children: o = void 0, onOpen: q = void 0 }) {
   const { notify: p } = $e("notify"),
     [g, h] = P.useState(!1),
     m = P.useRef(null);
@@ -961,7 +961,7 @@ function Lt({ label: u, items: s, className: f = "", children: o = void 0 }) {
       className: "relative inline-block",
       children: [
         c.jsxs("button", {
-          onClick: () => h(!g),
+          onClick: () => (q ? q() : h(!g)),
           "aria-expanded": g,
           className: `flex items-center gap-1.5 whitespace-nowrap ${f}`,
           children: [o ?? u, " ", c.jsx(B1, { size: 14 })],
@@ -1539,6 +1539,7 @@ function K1() {
                         "div",
                         {
                           onPointerDown: () => f.selectRegion({ track: D.id, name: D.clip }),
+                          onClick: () => !f.recording && openSheet({ type: "clip", track: D.id, takeId: K.id }),
                           "data-region": D.id,
                           className: `absolute overflow-hidden rounded-md border ${ie?.track === D.id && ie.name === D.clip ? "outline outline-2 outline-amber-300" : ""}`,
                           style: {
@@ -1778,7 +1779,7 @@ function c2() {
             label: "Édition",
             className: "btn",
             items: [
-              ["Annuler les modifications", C],
+              ["Annuler les modifications", () => openSheet({ type: "edit" })],
               ["Couper la sélection", () => H("Couper")],
               ["Coller", () => H("Coller")],
             ],
@@ -3164,7 +3165,8 @@ function g2() {
         className: "z-20 text-[16px]",
         children: c.jsx(Lt, {
           label: "Édition",
-          className: "btn h-[28px]",
+          className: "btn h-[28px] edit-hit",
+          onOpen: () => openSheet({ type: "edit" }),
           items: [
             ["Tout désarmer", () => u.channels.forEach((s) => u.update(s.id, { arm: !1 }))],
             ["Réactiver toutes les pistes", () => u.channels.forEach((s) => u.update(s.id, { mute: !1, solo: !1 }))],
