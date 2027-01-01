@@ -1,12 +1,7 @@
-import { StudioScreen } from "./studio/ui";
-import "./studio/controller";
-import Overlays from "./studio/Overlays";
+// 2SI Studio : le studio monte lui-même son interface dans #root
+// (code de la version en ligne, avec ses propres styles).
+import "./legacy/studio.js";
 
 export default function App() {
-  return (
-    <>
-      <StudioScreen />
-      <Overlays />
-    </>
-  );
+  return null;
 }
